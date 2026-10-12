@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Transcritor de Reels</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c5cff'/><path d='M9 11h14M9 16h14M9 21h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+      </div>
+      <div>
+        <h1>Transcritor de Reels</h1>
+        <p class="subtitulo">Cole o link de um Reel do Instagram e receba tudo o que foi falado — e o texto que aparece na tela.</p>
+      </div>
+    </header>
+
+    <div id="aviso-modelo" class="aviso-modelo" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="aviso-modelo-texto">Preparando o modelo de voz (só na primeira vez)</span>
+    </div>
+
+    <section class="cartao" aria-labelledby="titulo-entrada">
+      <h2 id="titulo-entrada" class="sr-only">Enviar vídeo</h2>
+      <form id="form-url" novalidate>
+        <label for="url" class="rotulo">Link do Reel</label>
+        <div class="linha-url">
+          <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://www.instagram.com/reel/..." required>
+          <button id="btn-transcrever" type="submit" class="btn-primario" disabled>Transcrever</button>
+        </div>
+
+        <label class="check">
+          <input id="ocr" type="checkbox" checked>
+          <span class="check-caixa" aria-hidden="true"></span>
+          Incluir texto que aparece na tela (OCR)
+        </label>
+
+        <details class="avancadas">
+          <summary>Opções avançadas</summary>
+          <div class="avancadas-corpo">
+            <fieldset class="grupo">
+              <legend class="rotulo">Qualidade da transcrição</legend>
+              <div class="segmentado">
+                <label><input type="radio" name="qualidade" value="maxima" checked><span>Máxima qualidade</span></label>
+                <label><input type="radio" name="qualidade" value="rapida"><span>Rápida</span></label>
+              </div>
+            </fieldset>
+
+            <div class="grupo">
+              <label for="cookies" class="rotulo">Navegador para cookies (se o Instagram pedir login)</label>
+              <select id="cookies">
+                <option value="">Nenhum</option>
+                <option value="firefox">Firefox (recomendado)</option>
+                <option value="chrome">Chrome</option>
+                <option value="edge">Edge</option>
+                <option value="brave">Brave</option>
+                <option value="safari">Safari</option>
+              </select>
+              <p class="dica">Use o navegador em que você está logado no Instagram. O Chrome recente costuma bloquear a leitura de cookies; prefira o Firefox.</p>
+            </div>
+
+            <div class="grupo">
+              <span class="rotulo" id="rotulo-arquivo">Enviar arquivo de vídeo</span>
+              <label id="dropzone" class="dropzone" for="arquivo" aria-describedby="rotulo-arquivo">
+                <input id="arquivo" type="file" accept=".mp4,.mov,.webm,.mkv,.m4a,.mp3,video/*,audio/*" class="sr-only">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 16v3h14v-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Clique para escolher</strong> ou arraste o arquivo aqui</span>
+                <small>mp4, mov, webm, mkv, m4a ou mp3 — até 300 MB</small>
+              </label>
+            </div>
+          </div>
+        </details>
+      </form>
+    </section>
+
+    <div id="erro" class="erro" role="alert" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7.5v5.5M12 16.5v.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <p id="erro-texto"></p>
+    </div>
+
+    <section id="progresso" class="cartao progresso" aria-labelledby="titulo-progresso" hidden>
+      <div class="progresso-topo">
+        <h2 id="titulo-progresso">Processando</h2>
+        <span id="percentual" class="percentual">0%</span>
+      </div>
+      <div class="barra" role="progressbar" aria-labelledby="titulo-progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="barra-preenchida" class="barra-preenchida"></div>
+      </div>
+      <ol id="etapas" class="etapas">
+        <li data-etapa="download"><span class="marcador" aria-hidden="true"></span><span class="etapa-nome">Baixando vídeo</span></li>
+        <li data-etapa="audio"><span class="marcador" aria-hidden="true"></span>Extraindo áudio</li>
+        <li data-etapa="fala"><span class="marcador" aria-hidden="true"></span>Transcrevendo a fala</li>
+        <li data-etapa="ocr"><span class="marcador" aria-hidden="true"></span>Lendo o texto da tela</li>
+        <li data-etapa="pronto"><span class="marcador" aria-hidden="true"></span>Pronto</li>
+      </ol>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="resultado" class="cartao resultado" aria-labelledby="titulo-resultado" hidden>
+      <div class="resultado-topo">
+        <h2 id="titulo-resultado">Resultado</h2>
+        <span id="contador" class="contador" aria-live="polite">0 palavras</span>
+      </div>
+      <label for="texto" class="sr-only">Texto transcrito (editável)</label>
+      <textarea id="texto" spellcheck="true"></textarea>
+      <div class="acoes">
+        <button id="btn-copiar" type="button" class="btn-primario btn-copiar">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          <span id="btn-copiar-texto">Copiar texto</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="rodape">Tudo roda no seu computador. Nada é enviado para servidores de transcrição.</footer>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
