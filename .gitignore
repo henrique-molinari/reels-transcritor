@@ -1,0 +1,9 @@
+node_modules/
+bin/
+models/
+tmp/
+cookies.txt
+*.log
+build/
+dist/
+logs/
