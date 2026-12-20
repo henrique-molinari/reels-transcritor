@@ -174,3 +174,7 @@ Testado de verdade em Windows 11 (Node 24.19, i5-11400H, 32 GB):
 - **Desempenho em computadores mais fracos** e vídeos perto do limite de 10 minutos (o maior áudio testado tinha cerca de 36 s).
 - **Envio de arquivo perto de 300 MB** (o limite está configurado e o caso de 413 tem tratamento, mas não foi enviado um arquivo desse tamanho).
 - **Leitores de tela:** a página usa rótulos, `aria-live` e foco visível, mas não foi testada com NVDA/VoiceOver.
+
+## Licença e segurança
+
+Software proprietário, todos os direitos reservados: veja [LICENSE](LICENSE). Para reportar vulnerabilidades, veja [SECURITY.md](SECURITY.md).
