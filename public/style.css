@@ -1,22 +1,22 @@
 :root {
   --bg: #0d0f17;
-  --bg-grad: radial-gradient(1200px 600px at 50% -200px, #2a1f5c55, transparent 70%);
+  --bg-grad: radial-gradient(1200px 600px at 50% -200px, #5b2a8a55, transparent 70%);
   --cartao: #161a26;
   --cartao-borda: #262b3d;
   --campo: #0f121c;
   --campo-borda: #2c3247;
   --texto: #e8eaf2;
   --texto-suave: #9aa1b8;
-  --primaria: #7c5cff;
-  --primaria-hover: #8f74ff;
+  --primaria: #c13584;
+  --primaria-hover: #d6479a;
   --primaria-texto: #ffffff;
   --sucesso: #2fbf71;
   --erro-bg: #3a1720;
   --erro-borda: #6b2a37;
   --erro-texto: #ffc9d2;
-  --aviso-bg: #1d2340;
-  --aviso-borda: #33407a;
-  --foco: #a99bff;
+  --aviso-bg: #2a1c3a;
+  --aviso-borda: #5a3a7e;
+  --foco: #f58bc2;
   --sombra: 0 10px 30px -12px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .25);
   --raio: 16px;
   --trans: 180ms cubic-bezier(.2, .7, .3, 1);
@@ -25,21 +25,21 @@
 @media (prefers-color-scheme: light) {
   :root {
     --bg: #f5f6fb;
-    --bg-grad: radial-gradient(1200px 600px at 50% -200px, #c9bdff66, transparent 70%);
+    --bg-grad: radial-gradient(1200px 600px at 50% -200px, #f9c6e066, transparent 70%);
     --cartao: #ffffff;
     --cartao-borda: #e3e6f0;
     --campo: #f9fafd;
     --campo-borda: #d5d9e6;
     --texto: #171a26;
     --texto-suave: #5d6479;
-    --primaria: #6a46ff;
-    --primaria-hover: #5934f0;
+    --primaria: #b0286f;
+    --primaria-hover: #96205e;
     --erro-bg: #fff0f2;
     --erro-borda: #f3c2cb;
     --erro-texto: #8a1c30;
-    --aviso-bg: #eef0ff;
-    --aviso-borda: #c9cff5;
-    --foco: #6a46ff;
+    --aviso-bg: #fbeefa;
+    --aviso-borda: #e5c5ea;
+    --foco: #b0286f;
     --sombra: 0 10px 30px -14px rgba(30, 30, 80, .25), 0 1px 3px rgba(30, 30, 80, .08);
   }
 }
@@ -75,12 +75,9 @@ body {
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 8px; }
 
 .cabecalho { display: flex; gap: 16px; align-items: center; margin-bottom: 6px; }
-.logo {
-  flex: none; width: 52px; height: 52px; border-radius: 14px;
-  display: grid; place-items: center; color: #fff;
-  background: linear-gradient(135deg, #7c5cff, #c04bff);
-  box-shadow: 0 8px 24px -8px #7c5cffaa;
-}
+.logo { flex: none; width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 10px 26px -10px #dd2a7baa; }
+.marca { line-height: 0; }
+.marca img { display: block; width: min(240px, 60vw); height: auto; }
 h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: -.02em; line-height: 1.15; }
 h2 { margin: 0; font-size: 1.05rem; }
 .subtitulo { margin: 4px 0 0; color: var(--texto-suave); }
@@ -198,7 +195,7 @@ input[type="url"]:focus, select:focus, textarea:focus {
 .barra { height: 10px; border-radius: 99px; background: var(--campo); border: 1px solid var(--campo-borda); overflow: hidden; }
 .barra-preenchida {
   height: 100%; width: 0; border-radius: inherit;
-  background: linear-gradient(90deg, #7c5cff, #c04bff);
+  background: linear-gradient(90deg, #515bd4, #8134af, #dd2a7b, #f58529);
   transition: width 400ms ease;
 }
 .etapas { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
