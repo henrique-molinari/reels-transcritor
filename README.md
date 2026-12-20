@@ -1,8 +1,39 @@
-# Transcritor de Reels
+<div align="center">
 
-Ferramenta que roda **no seu computador** e transforma um Reel do Instagram em texto: você cola o link e recebe tudo o que foi falado (em português do Brasil) e, se quiser, o texto que aparece escrito na tela. Um botão copia tudo para a área de transferência.
+<img src="docs/imagens/logo.png" alt="Logo do Transcritor Reels" width="140">
 
-A transcrição usa o Whisper (modelo de voz da OpenAI, rodando localmente via Transformers.js) e o OCR usa o Tesseract. Nenhum áudio ou vídeo é enviado para serviços de transcrição. A internet só é usada para baixar o vídeo do Instagram, o yt-dlp e os modelos (na primeira vez).
+<img src="docs/imagens/nome.png" alt="Transcritor Reels" width="420">
+
+**Transforme um Reel do Instagram em texto: tudo o que foi falado e tudo o que apareceu escrito na tela, direto no seu computador.**
+
+![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2020-5FA04E?logo=nodedotjs&logoColor=white)
+![Plataformas](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-8134AF)
+![Transcrição](https://img.shields.io/badge/Whisper-100%25%20local-DD2A7B)
+![OCR](https://img.shields.io/badge/OCR-Tesseract-F58529)
+
+[Instalação](#instalador-para-windows-recomendado) · [Como usar](#como-usar) · [Limitações](#limita%C3%A7%C3%B5es-honestas) · [Solução de problemas](#solu%C3%A7%C3%A3o-de-problemas) · [Para desenvolvedores](#para-desenvolvedores)
+
+</div>
+
+---
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/tela-escuro.png">
+    <img src="docs/imagens/tela-claro.png" alt="Tela do Transcritor Reels: campo para colar o link do Reel e botão Transcrever" width="720">
+  </picture>
+</p>
+
+## Visão geral
+
+Cole o link de um Reel, clique em **Transcrever** e receba o texto completo em português do Brasil. Um botão copia tudo para a área de transferência.
+
+- **Fala:** transcrita pelo Whisper (modelo de voz da OpenAI), executado localmente via Transformers.js.
+- **Texto na tela:** lido por OCR com Tesseract (opcional).
+- **Privacidade:** nenhum áudio ou vídeo é enviado para serviços de transcrição. A internet só é usada para baixar o vídeo do Instagram, o yt-dlp e os modelos (na primeira vez).
+- **Duas qualidades:** *Máxima* (whisper-large-v3-turbo) ou *Rápida* (whisper-small, cerca de 2× mais rápida).
+- **Também aceita arquivos:** envie `mp4`, `mov`, `webm`, `mkv`, `m4a` ou `mp3` quando o download pelo link não for possível.
+- **Instalador para Windows** que não exige permissão de administrador.
 
 ## Requisitos
 
@@ -112,7 +143,7 @@ Arquivos temporários ficam em `tmp/` e são apagados ao fim de cada vídeo (inc
 - Testes com internet (download real com yt-dlp e link real do Instagram): `TESTE_REDE=1 npm test` (no PowerShell: `$env:TESTE_REDE=1; npm test`).
 - `node scripts/benchmark-whisper.js <modelo> <dtype-encoder> <dtype-decoder>` — benchmark de 20 s.
 - `node scripts/calibrar-ocr.js` — compara os modos de segmentação 6 e 11 do Tesseract.
-- Estrutura: `src/` (servidor e pipeline), `public/` (interface, HTML/CSS/JS puros), `test/`, `scripts/`. Decisões técnicas em `DECISOES.md`.
+- Estrutura: `src/` (servidor e pipeline), `public/` (interface, HTML/CSS/JS puros), `test/`, `scripts/`, `docs/imagens/` (logo e nome da marca; `node scripts/gerar-icone.js` refaz o `public/icone.ico` a partir do logo). Decisões técnicas em `DECISOES.md`.
 
 ## O que foi verificado
 
