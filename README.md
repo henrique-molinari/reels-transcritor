@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/imagens/logo.png" alt="Logo do Transcritor Reels" width="140">
+<img src="docs/imagens/logo.png" alt="Logo do Transcritor Reels" width="320">
 
-<img src="docs/imagens/nome.png" alt="Transcritor Reels" width="420">
+<img src="docs/imagens/nome.png" alt="Transcritor Reels" width="520">
 
 **Transforme um Reel do Instagram em texto: tudo o que foi falado e tudo o que apareceu escrito na tela, direto no seu computador.**
 
