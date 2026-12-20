@@ -2,8 +2,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const BIN_DIR = path.join(ROOT, 'bin');
-export const MODELS_DIR = path.join(ROOT, 'models');
+// DADOS_DIR (opcional) move modelos e binários para outra pasta, útil em contêiner com volume.
+const DADOS_DIR = process.env.DADOS_DIR ? path.resolve(process.env.DADOS_DIR) : ROOT;
+export const BIN_DIR = path.join(DADOS_DIR, 'bin');
+export const MODELS_DIR = path.join(DADOS_DIR, 'models');
 export const TMP_DIR = path.join(ROOT, 'tmp');
 export const PUBLIC_DIR = path.join(ROOT, 'public');
 export const COOKIES_FILE = path.join(ROOT, 'cookies.txt');
@@ -14,7 +16,8 @@ function numeroEnv(nome, padrao) {
 }
 
 export const config = {
-  host: '127.0.0.1',
+  // Só mude HOST (ex.: 0.0.0.0) dentro de contêiner, atrás de um proxy.
+  host: process.env.HOST || '127.0.0.1',
   portaInicial: numeroEnv('PORT', 3000),
   portaFinal: numeroEnv('PORT', 3000) + 10,
   duracaoMaximaS: numeroEnv('MAX_DURACAO_MIN', 10) * 60,
