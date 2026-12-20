@@ -1,0 +1,11 @@
+node_modules
+bin
+models
+tmp
+logs
+build
+dist
+test
+docs
+cookies.txt
+.git
